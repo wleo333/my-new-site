@@ -1,0 +1,136 @@
+---
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/letters', label: 'All Letters' },
+  { href: '/philosophy', label: 'Investment Philosophy' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="header-inner container">
+    <a href="/" class="wordmark">
+      <span class="wordmark-brk">BRK</span>
+      <span class="wordmark-dot">·</span>
+      <span class="wordmark-letters">Letters</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        {navLinks.map(link => (
+          <li>
+            <a
+              href={link.href}
+              class:list={['nav-link', { 'nav-link--active': currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) }]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background-color: var(--color-nav);
+    border-bottom: 3px solid var(--color-accent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 4rem;
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-xl);
+    letter-spacing: 0.02em;
+  }
+
+  .wordmark-brk {
+    color: var(--color-accent-light);
+  }
+
+  .wordmark-dot {
+    color: var(--color-border);
+    font-weight: 400;
+  }
+
+  .wordmark-letters {
+    color: var(--color-nav-text);
+    font-weight: 400;
+  }
+
+  .nav-list {
+    list-style: none;
+    display: flex;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .nav-link {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    letter-spacing: 0.06em;
+    color: var(--color-nav-text);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .nav-link:hover {
+    color: var(--color-accent-light);
+    text-decoration: none;
+    border-bottom-color: var(--color-accent-light);
+  }
+
+  .nav-link--active {
+    color: var(--color-accent-light);
+    border-bottom-color: var(--color-accent-light);
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-2);
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--color-nav-text);
+  }
+
+  @media (max-width: 640px) {
+    .site-nav {
+      display: none;
+    }
+
+    .nav-toggle {
+      display: flex;
+    }
+  }
+</style>

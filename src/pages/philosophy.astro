@@ -1,0 +1,274 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const principles = [
+  {
+    theme: 'Operating Earnings vs. GAAP',
+    years: ['2018', '2019', '2020'],
+    summary: 'Buffett has consistently argued that GAAP earnings distort economic reality for Berkshire. Since 2018, a rule change forces mark-to-market swings in the equity portfolio through the income statement — producing "wild and capricious" quarterly figures. He urges shareholders to focus exclusively on operating earnings from controlled businesses.',
+    quote: 'Focus on operating earnings... The new rule requires that we include the net unrealized gain or loss in our equity holdings in our earnings. That figure will swing wildly from quarter to quarter.',
+    quoteYear: '2018',
+  },
+  {
+    theme: 'The Float Advantage',
+    years: ['2019', '2020', '2022', '2023'],
+    summary: 'Insurance float — premiums collected but not yet paid as claims — is Berkshire\'s unique structural advantage. At $171 billion and growing, this is capital that costs nothing (and often less than nothing, given underwriting profits) that can be invested for decades. No competitor can replicate this at Berkshire\'s scale.',
+    quote: 'Our insurance float has cost us nothing... In effect, we are paid to hold money, a situation that is almost impossible to replicate.',
+    quoteYear: '2022',
+  },
+  {
+    theme: 'The Power of Retained Earnings',
+    years: ['2019', '2021'],
+    summary: 'Berkshire\'s reported earnings capture only the dividends it receives from minority equity stakes. But when Apple or American Express retains earnings and reinvests them, that value accrues to Berkshire proportionately. This "invisible" income far exceeds reported dividends — and it explains why Berkshire\'s per-share value grows faster than its reported earnings suggest.',
+    quote: 'The real action is taking place elsewhere: at the 10-K-filing companies whose shares Berkshire holds and whose retained earnings are working hard and compounding for our benefit.',
+    quoteYear: '2019',
+  },
+  {
+    theme: 'Permanent Capital, Patient Holding',
+    years: ['2018', '2020', '2022', '2024'],
+    summary: 'Unlike a private equity fund that must return capital, Berkshire never has to sell. This creates a structural edge: Berkshire can hold through downturns, collect dividends during bear markets, and let compounding work without the artificial pressure of a fund lifecycle. The Coke and Amex positions — held for 30 years — now generate yields on cost that dwarf anything achievable through trading.',
+    quote: 'Our Coca-Cola investment is now $1.299 billion. The cash dividend we received from Coke in 2022 was $704 million. The arithmetic of staying put.',
+    quoteYear: '2022',
+  },
+  {
+    theme: 'Share Repurchases as Capital Allocation',
+    years: ['2018', '2019', '2020', '2021'],
+    summary: 'When Berkshire repurchases its own shares below intrinsic value, it benefits remaining shareholders by increasing their percentage ownership of every asset the company holds. Between 2018 and 2021, Berkshire repurchased over $57 billion of its own shares — one of the largest self-tender programs in U.S. corporate history. Buffett treats buybacks as a third deployment option, equal in status to acquisitions and equity purchases.',
+    quote: 'Berkshire bought back 9% of its outstanding shares for $24.7 billion. That is a record high for us and likely for any American company.',
+    quoteYear: '2020',
+  },
+  {
+    theme: 'The American Tailwind',
+    years: ['2021', '2022', '2024'],
+    summary: 'Running through every Berkshire letter is Buffett\'s conviction that the American economy\'s long-run trajectory is upward — not through any predictable path, but through the cumulative effect of capital allocation, entrepreneurship, and compounding over decades. He calls this the "American tailwind" and argues it is the single most important factor in Berkshire\'s extraordinary long-term record.',
+    quote: 'America\'s managers, entrepreneurs, and investors have delivered resources that have transformed our country and, incidentally, have made Berkshire shareholders very rich.',
+    quoteYear: '2021',
+  },
+  {
+    theme: 'Candor About Mistakes',
+    years: ['2020', '2023'],
+    summary: 'Buffett treats the annual letter as a record of honest accounting — including honest accounting of failures. The 2020 letter\'s $9.8 billion write-down of Precision Castparts was delivered plainly: "I was wrong." The 2023 letter was equally frank about BNSF\'s service deterioration and BHE\'s wildfire liability exposure. This candor is not just ethical — it builds the trust that makes Berkshire\'s deals, acquisitions, and employment relationships possible.',
+    quote: 'I was wrong in my evaluation of Precision Castparts\' normalized earning power... I paid too much for the company.',
+    quoteYear: '2020',
+  },
+  {
+    theme: 'Permanent Cash Reserve',
+    years: ['2018', '2023', '2024'],
+    summary: 'Berkshire maintains a permanent minimum cash and T-bill position of $30 billion — in practice far higher. This is not idle conservatism but a structural commitment: Berkshire must always be able to act as a counterparty of last resort in a crisis, and it must never require external financing under any market conditions. By 2024, this reserve stood at $334 billion.',
+    quote: 'Berkshire will always hold a lot of cash and U.S. Treasury bills along with a wide array of businesses. We will also avoid behavior that could result in any uncomfortable cash needs at inconvenient times.',
+    quoteYear: '2024',
+  },
+  {
+    theme: 'The Munger Influence',
+    years: ['2022', '2023'],
+    summary: 'Charlie Munger\'s intellectual contribution to Berkshire is the subject of Buffett\'s most personal writing. Munger taught him to pay fair prices for wonderful businesses rather than wonderful prices for fair ones — a shift that transformed Berkshire from a net-asset-value shop into a compounder of business quality. After Munger\'s death in November 2023, Buffett wrote that "I hear Charlie\'s voice" in every major decision.',
+    quote: 'Charlie never sought to take credit for his role as creator but instead let me take the bows and receive the accolades. Even today, I hear Charlie\'s voice.',
+    quoteYear: '2023',
+  },
+];
+---
+
+<Layout
+  title="Investment Philosophy"
+  description="The enduring investment principles drawn from Warren Buffett's 2018–2024 shareholder letters."
+>
+  <Header />
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="label">Principles · Extracted from Seven Letters</p>
+        <h1 class="page-title">Investment Philosophy</h1>
+        <p class="page-intro">
+          Nine recurring themes drawn from Buffett's letters of 2018–2024. These are not rules imposed from outside
+          but principles that emerged organically from 60 years of capital allocation — and that Buffett returns to,
+          in different words, year after year.
+        </p>
+      </div>
+    </section>
+
+    <section class="principles-section">
+      <div class="container">
+        {principles.map((p, i) => (
+          <article class="principle">
+            <div class="principle-header">
+              <span class="principle-num">{String(i + 1).padStart(2, '0')}</span>
+              <div class="principle-title-group">
+                <h2 class="principle-title">{p.theme}</h2>
+                <div class="principle-years">
+                  {p.years.map(y => (
+                    <a href={`/letters/${y}`} class="year-chip">{y}</a>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <hr class="rule" />
+            <div class="principle-body">
+              <div class="principle-text">
+                <p>{p.summary}</p>
+              </div>
+              <blockquote class="principle-quote">
+                <p>"{p.quote}"</p>
+                <cite>— {p.quoteYear} Annual Letter</cite>
+              </blockquote>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .page-header {
+    padding: var(--space-16) 0 var(--space-12);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .page-header .label {
+    display: block;
+    margin-bottom: var(--space-3);
+  }
+
+  .page-title {
+    font-size: var(--text-5xl);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+  }
+
+  .page-intro {
+    font-size: var(--text-lg);
+    color: var(--color-muted);
+    font-style: italic;
+    max-width: var(--max-prose);
+    line-height: 1.75;
+  }
+
+  .principles-section {
+    padding: var(--space-12) 0 var(--space-20);
+  }
+
+  .principle {
+    padding: var(--space-10) 0;
+    border-top: 3px solid var(--color-accent);
+  }
+
+  .principle:first-child {
+    border-top: none;
+    padding-top: var(--space-8);
+  }
+
+  .principle-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-6);
+    margin-bottom: var(--space-4);
+  }
+
+  .principle-num {
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    font-weight: 700;
+    color: var(--color-border-dark);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 3rem;
+  }
+
+  .principle-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .principle-title {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .principle-years {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .year-chip {
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    padding: 2px var(--space-2);
+    border: 1px solid var(--color-border-dark);
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .year-chip:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .principle-body {
+    display: grid;
+    grid-template-columns: 1fr 20rem;
+    gap: var(--space-10);
+    align-items: start;
+    margin-top: var(--space-6);
+  }
+
+  .principle-text p {
+    font-size: var(--text-base);
+    line-height: 1.8;
+    color: var(--color-text);
+  }
+
+  .principle-quote {
+    background-color: var(--color-bg-alt);
+    border-left: 3px solid var(--color-accent);
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .principle-quote p {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+  }
+
+  .principle-quote cite {
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    font-style: normal;
+  }
+
+  @media (max-width: 1024px) {
+    .principle-body {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .page-title {
+      font-size: var(--text-4xl);
+    }
+
+    .principle-header {
+      gap: var(--space-4);
+    }
+
+    .principle-num {
+      font-size: var(--text-3xl);
+    }
+  }
+</style>

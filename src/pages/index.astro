@@ -1,0 +1,368 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LetterCard from '../components/LetterCard.astro';
+import { sortedLetters } from '../data/letters';
+
+const featured = sortedLetters[0];
+const rest = sortedLetters.slice(1);
+
+const totalOperating = '$320B+';
+const yearsTracked = 60;
+const floatSize = '$171B';
+---
+
+<Layout title="Home" description="Berkshire Hathaway annual shareholder letters 2018–2024, curated and annotated.">
+  <Header />
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="label">Annual Letters · 2018–2024</span>
+        </div>
+        <h1 class="hero-headline">
+          Sixty Years of<br />
+          <em>Patient Capital</em>
+        </h1>
+        <p class="hero-body">
+          Warren Buffett's shareholder letters are among the most instructive documents in American business.
+          Every year since 1965, he has written plainly and honestly about Berkshire Hathaway's operations,
+          mistakes, and enduring principles. This site collects and contextualizes the letters from 2018 through 2024.
+        </p>
+        <div class="hero-actions">
+          <a href="/letters" class="btn btn-primary">Browse All Letters</a>
+          <a href="/philosophy" class="btn btn-secondary">Investment Philosophy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats bar -->
+    <section class="stats-bar">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="hero-stat">
+            <span class="hero-stat-value">$47.4B</span>
+            <span class="hero-stat-label">2024 Operating Earnings</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">$334B</span>
+            <span class="hero-stat-label">Cash &amp; Treasury Bills</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">~5%</span>
+            <span class="hero-stat-label">Of All U.S. Corporate Taxes Paid</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">{yearsTracked}</span>
+            <span class="hero-stat-label">Years Under Buffett</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured letter -->
+    <section class="featured-section">
+      <div class="container">
+        <div class="section-header">
+          <hr class="rule rule--thick" />
+          <h2 class="section-title">Most Recent Letter</h2>
+        </div>
+        <div class="featured-grid">
+          <div class="featured-card">
+            <LetterCard letter={featured} featured={true} />
+          </div>
+          <aside class="featured-aside">
+            <div class="aside-block">
+              <p class="label">Key Facts · {featured.year}</p>
+              <ul class="facts-list">
+                {featured.keyFacts.slice(0, 4).map(fact => (
+                  <li class="fact-item">{fact}</li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Letter grid -->
+    <section class="letters-section">
+      <div class="container">
+        <div class="section-header">
+          <hr class="rule rule--thick" />
+          <h2 class="section-title">Previous Letters</h2>
+        </div>
+        <div class="letters-grid">
+          {rest.map(letter => (
+            <LetterCard letter={letter} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pull quote -->
+    <section class="quote-section">
+      <div class="container">
+        <figure class="big-quote">
+          <blockquote>
+            <p>
+              "The weeds wither away in significance as the flowers bloom. Over time, it takes
+              just a few winners to work wonders. And, yes, it helps to start early and live into your 90s."
+            </p>
+          </blockquote>
+          <figcaption>Warren E. Buffett — 2022 Annual Letter</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* Hero */
+  .hero {
+    padding: var(--space-20) 0 var(--space-16);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hero-eyebrow {
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-headline {
+    font-size: var(--text-6xl);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: var(--space-6);
+    max-width: 18ch;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--color-accent);
+  }
+
+  .hero-body {
+    font-size: var(--text-lg);
+    max-width: var(--max-prose);
+    color: var(--color-muted);
+    margin-bottom: var(--space-8);
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    letter-spacing: 0.06em;
+    padding: var(--space-3) var(--space-6);
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-nav);
+    text-decoration: none;
+    color: var(--color-accent-light);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    background: transparent;
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-accent);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    background-color: var(--color-nav);
+    padding: var(--space-8) 0;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-8);
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .hero-stat-value {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-accent-light);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-border);
+  }
+
+  /* Sections */
+  .featured-section,
+  .letters-section {
+    padding: var(--space-16) 0;
+  }
+
+  .section-header {
+    margin-bottom: var(--space-8);
+  }
+
+  .section-title {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    margin-top: var(--space-4);
+  }
+
+  /* Featured grid */
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr 18rem;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .aside-block {
+    border-top: 3px solid var(--color-border-dark);
+    padding-top: var(--space-4);
+  }
+
+  .aside-block .label {
+    display: block;
+    margin-bottom: var(--space-4);
+  }
+
+  .facts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .fact-item {
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--color-text);
+    padding-left: var(--space-4);
+    position: relative;
+  }
+
+  .fact-item::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+  }
+
+  /* Letters grid */
+  .letters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 var(--space-10);
+  }
+
+  /* Pull quote */
+  .quote-section {
+    padding: var(--space-16) 0;
+    background-color: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .big-quote {
+    max-width: 48rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .big-quote blockquote p {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text);
+    margin-bottom: var(--space-6);
+  }
+
+  .big-quote blockquote p::before {
+    content: '\201C';
+    font-size: var(--text-6xl);
+    line-height: 0;
+    vertical-align: -0.5em;
+    color: var(--color-accent);
+    margin-right: 0.1em;
+  }
+
+  .big-quote figcaption {
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 1024px) {
+    .featured-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .featured-aside {
+      display: none;
+    }
+
+    .letters-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-headline {
+      font-size: var(--text-4xl);
+    }
+
+    .letters-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+
+    .big-quote blockquote p {
+      font-size: var(--text-xl);
+    }
+  }
+</style>
